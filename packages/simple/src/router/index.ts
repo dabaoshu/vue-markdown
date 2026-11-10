@@ -21,6 +21,7 @@ import {
  * - /chat-sse        -> chatSse/index.vue（SSE、历史 multiAnswer、非流式 JSON）
  * - /data-card-child -> dataCardChild/index.vue
  * - /iframe-demo    -> iframeDemo/index.vue
+ * - /aichat         -> aichat/demo/AiChatPage.tsx（界面在 components/chatBox）
  */
 const routes: RouteRecordRaw[] = [
   {
@@ -64,11 +65,7 @@ const routes: RouteRecordRaw[] = [
     name: 'DirTree',
     component: () => import('../Dirtree.vue')
   },
-  {
-    path: '/page-edit-status',
-    name: 'PageEditStatus',
-    component: () => import('../pageEditStatus/index.vue')
-  },
+
   {
     path: '/modalpage',
     name: 'ModalPage',
@@ -104,10 +101,15 @@ const routes: RouteRecordRaw[] = [
     name: 'MessageParts',
     component: () => import('../messageParts/index.vue')
   },
+  // {
+  //   path: '/chat-sse',
+  //   name: 'ChatSse',
+  //   component: () => import('../chatSse/index.vue')
+  // },
   {
-    path: '/chat-sse',
-    name: 'ChatSse',
-    component: () => import('../chatSse/index.vue')
+    path: '/aichat',
+    name: 'AiChat',
+    component: () => import('../aichat/demo/AiChatPage')
   },
   {
     path: '/',
