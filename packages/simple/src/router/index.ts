@@ -16,6 +16,10 @@ import {
  * - /imagaBackground -> imagaBackground/cropperImage.vue
  * - /dirTree         -> Dirtree.vue
  * - /mermaid-card    -> mermaidCard/index.vue
+ * - /echarts-card    -> echartsCard/index.vue（echarts / dataCard 两个 tab）
+ * - /message-parts   -> messageParts/index.vue（事件、渲染、草稿）
+ * - /chat-sse        -> chatSse/index.vue（SSE、历史 multiAnswer、非流式 JSON）
+ * - /data-card-child -> dataCardChild/index.vue
  * - /iframe-demo    -> iframeDemo/index.vue
  */
 const routes: RouteRecordRaw[] = [
@@ -61,6 +65,11 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../Dirtree.vue')
   },
   {
+    path: '/page-edit-status',
+    name: 'PageEditStatus',
+    component: () => import('../pageEditStatus/index.vue')
+  },
+  {
     path: '/modalpage',
     name: 'ModalPage',
     component: () => import('../modalpage/index.vue')
@@ -79,6 +88,26 @@ const routes: RouteRecordRaw[] = [
     path: '/mermaid-card',
     name: 'MermaidCardDemo',
     component: () => import('../mermaidCard/index.vue')
+  },
+  {
+    path: '/echarts-card',
+    name: 'EchartsCardDemo',
+    component: () => import('../echartsCard/index.vue')
+  },
+  {
+    path: '/data-card-child',
+    name: 'DataCardChild',
+    component: () => import('../dataCardChild/index.vue')
+  },
+  {
+    path: '/message-parts',
+    name: 'MessageParts',
+    component: () => import('../messageParts/index.vue')
+  },
+  {
+    path: '/chat-sse',
+    name: 'ChatSse',
+    component: () => import('../chatSse/index.vue')
   },
   {
     path: '/',
