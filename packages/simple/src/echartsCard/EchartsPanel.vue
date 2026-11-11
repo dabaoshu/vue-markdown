@@ -40,7 +40,7 @@
 <script lang="ts" setup>
   import type { EChartsOption } from 'echarts';
   import { computed, onBeforeUnmount, ref } from 'vue';
-  import { EchartsCard, parseEchartsSource } from '@/components/echartsCard';
+  import { EchartsCard, parseEchartsSource } from '@/components/chatBox/components/chattingBlock/parts/echartsCard';
 
   /** 文档示例里的折线数据。原文 option 被截断，这里补上了坐标轴，否则无法出图 */
   const stackedLineOption: EChartsOption = {

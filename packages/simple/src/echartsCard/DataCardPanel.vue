@@ -49,7 +49,7 @@
 
 <script lang="ts" setup>
   import { computed, onBeforeUnmount, ref } from 'vue';
-  import { DataCard, parseDataCardSource } from '@/components/dataCard';
+  import { DataCard, parseDataCardSource } from '@/components/chatBox/components/chattingBlock/parts/dataCard';
 
   /** 本地卡片页，用来在没有业务系统时看到 data 被画出来 */
   interface SampleRow {

@@ -28,24 +28,18 @@ export function foldText(block: FoldNode): string {
 }
 
 /**
- * 找到任务折叠和它里面的思考折叠。
- * @param blocks 根层块
- */
-export function findLayers(blocks: readonly ChatBlock[]): { task: FoldNode | null; think: FoldNode | null } {
-  const task = blocks.find((block): block is FoldNode => block.kind === 'fold' && block.style === 'task') ?? null;
-  const think =
-    task?.children.find((block): block is FoldNode => block.kind === 'fold' && block.style === 'think') ?? null;
-  return { task, think };
-}
-
-/**
- * 按是否在流式、思考是否开始、是否读到文件，决定状态条阶段。
+ * 按是否在流式、过程是否开始、是否读到文件，决定状态条阶段。
  * @param streaming 是否还在回放
- * @param steps 思考折叠里的子块
+ * @param steps 处理过程折叠的直接子块
  */
-export function replyPhase(streaming: boolean, steps: readonly ChatBlock[]): VfPhase {
+export function replyPhase(
+  streaming: boolean,
+  steps: readonly ChatBlock[]
+): VfPhase {
   const started = steps.length > 0;
-  const reading = steps.some((block) => block.kind === 'fold' && block.title.includes('读取文件'));
+  const reading = steps.some(
+    (block) => block.kind === 'fold' && block.title.includes('读取文件')
+  );
   if (streaming && !started) return 'preparing';
   if (streaming && reading) return 'executing';
   if (streaming && started) return 'thinking';
@@ -57,12 +51,16 @@ export function replyPhase(streaming: boolean, steps: readonly ChatBlock[]): VfP
  * @param phase 当前阶段
  * @param elapsed 已用时长
  */
-export function phaseHead(phase: VfPhase, elapsed: string): string {
+export function phaseHead(
+  phase: VfPhase,
+  elapsed: string,
+  title: string
+): string {
   switch (phase) {
     case 'preparing':
       return '处理中...';
     case 'done':
-      return `已完成（${elapsed}）`;
+      return title || '已完成';
     case 'executing':
     case 'thinking':
       return `已处理（${elapsed}）`;
@@ -103,8 +101,8 @@ export function richText(text: string) {
     if (!linked) return part;
     return (
       <a
-        class="vf-hlink"
-        href="#"
+        class='vf-hlink'
+        href='#'
         key={index}
         onClick={(event: MouseEvent) => {
           event.preventDefault();

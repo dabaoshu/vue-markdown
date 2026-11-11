@@ -1,7 +1,8 @@
 <template>
   <div
+    v-if="parsed.visible"
     class="data-card"
-    :style="rootStyle"
+    :style="parsed.url ? rootStyle : undefined"
     :data-status="parsed.status"
     :data-ready="parsed.url ? '1' : '0'"
   >
@@ -17,7 +18,7 @@
     <p
       v-if="hint"
       class="data-card__hint"
-      :class="{ 'is-error': hint.error }"
+      :class="{ 'is-error': hint.error, 'is-alone': !parsed.url }"
       role="status"
     >
       {{ hint.text }}
@@ -214,8 +215,9 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid #e6eaf0;
+    border-radius: 14px;
+    margin: 8px 0 12px;
     background: #fff;
   }
 
@@ -239,6 +241,11 @@
     line-height: 1.6;
     text-align: center;
     background: rgba(255, 255, 255, 0.92);
+  }
+
+  .data-card__hint.is-alone {
+    position: static;
+    background: transparent;
   }
 
   .data-card__hint.is-error {

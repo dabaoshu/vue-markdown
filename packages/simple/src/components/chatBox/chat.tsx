@@ -17,6 +17,7 @@ import { createStreamTree } from '../../aichat/data/parseStream';
 import type { ChatMessage } from '../../aichat/data/types';
 import AiChatBlock from './components/chattingBlock/aiChatBlock';
 import UserBlock from './components/chattingBlock/userBlock';
+import VfToast from './components/chattingBlock/vfToast';
 import MessageInput, {
   type ChatAgent,
   type MessageInputExpose
@@ -29,13 +30,26 @@ import { titleOf } from './utils';
 /**
  * 按角色渲染一条消息。用户走气泡，助手走 AiChatBlock。
  * @param message 已归约的消息
+ * @param ask 把推荐问发回当前对话
+ * @param notify 短时提示，由对话列统一展示
  */
-function renderMessage(message: ChatMessage) {
+function renderMessage(
+  message: ChatMessage,
+  ask: (question: string) => void,
+  notify: (text: string) => void
+) {
   switch (message.role) {
     case 'user':
       return <UserBlock key={message.id} message={message} />;
     case 'assistant':
-      return <AiChatBlock key={message.id} message={message} />;
+      return (
+        <AiChatBlock
+          key={message.id}
+          message={message}
+          ask={ask}
+          notify={notify}
+        />
+      );
     default: {
       const unknown: never = message.role;
       return unknown;
@@ -151,6 +165,20 @@ const ChatBox = defineComponent({
   setup(props, { emit, expose, slots }) {
     const bodyRef = ref<HTMLElement | null>(null);
     const inputRef = ref<MessageInputExpose | null>(null);
+    const toast = ref('');
+    let toastTimer = 0;
+
+    /**
+     * 短时提示。整列只留一份，不放进单条回答。
+     * @param text 提示文案
+     */
+    const showToast = (text: string): void => {
+      toast.value = text;
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.value = '';
+      }, 2200);
+    };
     const {
       chatHistory: chatHistoryRef,
       isChatting: isChattingRef,
@@ -246,6 +274,7 @@ const ChatBox = defineComponent({
 
     onUnmounted(() => {
       generatingScroll.cancel();
+      if (toastTimer) window.clearTimeout(toastTimer);
       resetChat();
     });
 
@@ -449,7 +478,15 @@ const ChatBox = defineComponent({
           >
             {talking ? (
               <div class="vf-thread">
-                {chatHistoryRef.value.map((message) => renderMessage(message))}
+                {chatHistoryRef.value.map((message) =>
+                  renderMessage(
+                    message,
+                    (question) => {
+                      void sendPrompt({}, question);
+                    },
+                    showToast
+                  )
+                )}
               </div>
             ) : (
               slots.welcome?.()
@@ -491,6 +528,7 @@ const ChatBox = defineComponent({
               extra: () => slots.extra?.()
             }}
           />
+          <VfToast text={toast.value} />
         </>
       );
     };

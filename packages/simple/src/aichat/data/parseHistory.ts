@@ -43,7 +43,17 @@ function rowToMessages(row: HistoryRow): ChatMessage[] {
   const reduced =
     parts.length > 0
       ? reduceParts(parts)
-      : reduceParts([{ type: 'text', content: row.answer ?? '', status: 0 }]);
+      : reduceParts([
+          {
+            type: 'text',
+            content: row.answer ?? '',
+            status: 0,
+            name: '',
+            width: null,
+            height: null,
+            redirect: ''
+          }
+        ]);
   return [
     userMessage(`${id}-user`, questionFromRow(row)),
     assistantFromCursor(`${id}-assistant`, reduced, { appName: row.app?.name ?? '' })

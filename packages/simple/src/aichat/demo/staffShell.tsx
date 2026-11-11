@@ -2,7 +2,10 @@
  * 演示页把消息列、输入框和本页业务拼在一起。
  * 顶栏、欢迎、快捷入口、模式开关都不属于消息组件或输入框。
  */
-import { defineComponent, onBeforeUnmount, onMounted, ref } from 'vue';
+import { defineComponent, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import modalityBlocks from '../data/bloks.json';
+import { assistantMessage, userMessage } from '../data/messages';
+import type { ChatBlock } from '../data/types';
 import { streamFetch } from '../data/streamFetch';
 import { createChatStore } from './store';
 import {
@@ -166,7 +169,20 @@ const StaffShell = defineComponent({
       store.taskMode.value = taskMode;
     };
 
-    onMounted(() => document.addEventListener('click', closeMenus));
+    onMounted(() => {
+      document.addEventListener('click', closeMenus);
+      if (new URLSearchParams(window.location.search).get('parts') !== '1') return;
+      void nextTick(() => {
+        chatBoxRef.value?.openHistory([
+          userMessage('parts-user', '看看多模态回答'),
+          assistantMessage({
+            id: 'parts-assistant',
+            blocks: modalityBlocks as ChatBlock[],
+            streaming: false
+          })
+        ]);
+      });
+    });
     onBeforeUnmount(() => document.removeEventListener('click', closeMenus));
 
     /**

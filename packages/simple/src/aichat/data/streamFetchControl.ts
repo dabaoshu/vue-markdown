@@ -43,7 +43,7 @@ export class StreamFetchController {
       const event = this.events[index];
       this.onMessage(event);
       if (index === this.events.length - 1) return;
-      await this.delay(600 || this.pauseBeforeNext(index));
+      await this.delay(index === 13 ? 600 : this.pauseBeforeNext(index));
     }
   };
 

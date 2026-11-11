@@ -53,8 +53,6 @@ export function useChatState(): ChatState {
     const current = last?.role === 'assistant' ? last.tree : undefined;
     if (!last || !current) return;
     appendStreamEvent(current, event);
-    debugger
-    console.log('current', current, event);
     chatHistory.value = list.map((item, index) => {
       if (index !== list.length - 1) return item;
       return assistantFromCursor(last.id, current, {

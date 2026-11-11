@@ -3,17 +3,13 @@
  * 计时和阶段留在这里，思考步骤和完成后的回答各自封装。
  */
 import { defineComponent, onUnmounted, ref, watch, type PropType } from 'vue';
-import type { ChatMessage } from '../../../../aichat/data/types';
+import type { ChatMessage, FoldNode } from '../../../../aichat/data/types';
+import type { AnswerAsk, AnswerNotify } from './parts/answerPart';
 import '../../chat.scss';
+import AnswerFoot from './answerFoot';
 import ProcessBlock from './processBlock';
 import { CARET, VfSvg } from './vfIcon';
-import {
-  findLayers,
-  formatDuration,
-  phaseFoot,
-  phaseHead,
-  replyPhase
-} from './vfModel';
+import { formatDuration, phaseFoot, phaseHead, replyPhase } from './vfModel';
 import ProcessStep from './processStep';
 
 const clocks = new Map<string, number>();
@@ -24,12 +20,21 @@ const AiChatBlock = defineComponent({
     message: {
       type: Object as PropType<ChatMessage>,
       required: true
+    },
+    ask: {
+      type: Function as PropType<AnswerAsk>,
+      default: () => {}
+    },
+    notify: {
+      type: Function as PropType<AnswerNotify>,
+      required: true
     }
   },
   setup(props) {
     const open = ref(true);
     const now = ref(Date.now());
     let timer = 0;
+
     /**
      * 生成过程中每秒刷新顶部计时。计时从思考正文出现开始。
      */
@@ -56,25 +61,33 @@ const AiChatBlock = defineComponent({
       if (timer) window.clearInterval(timer);
     });
 
+    const isRunning = (phase) => phase === 'thinking' || phase === 'executing';
+
+    const getProcess = (message) =>
+      message.blocks.find(
+        (block, idx): block is FoldNode => block.kind === 'fold' && idx === 0
+      ) ?? null;
+
     return () => {
       const message = props.message;
-      const { task, think } = findLayers(message.blocks);
-      const steps = think?.children ?? [];
+      // 寻找第一个fold
+      const process = getProcess(message);
+      const steps = process?.children ?? [];
       if (steps.length > 0 && !clocks.has(message.id))
         clocks.set(message.id, Date.now());
       const phase = replyPhase(message.streaming, steps);
       const origin = clocks.get(message.id);
       const elapsed = formatDuration(origin ? now.value - origin : 0);
-      const head = phaseHead(phase, elapsed);
+      const head = phaseHead(phase, elapsed, process?.title ?? '');
       const showBody = open.value;
-      const rest = message.blocks.filter((block) => block !== task);
+      const rest = message.blocks.filter((block) => block !== process);
       const headClass =
         phase === 'preparing'
           ? 'ai-think-head ai-thinking ai-state-preparing'
           : phase === 'done'
           ? 'ai-think-head ai-state-done'
           : 'ai-think-head ai-state-clock';
-
+      const running = isRunning(phase);
       return (
         <div class='ai-chat'>
           {/* 处理过程 块*/}
@@ -104,15 +117,18 @@ const AiChatBlock = defineComponent({
               ))}
             </div>
           </div>
-          {phase === 'thinking' || phase === 'executing' ? (
+          {running ? (
             <div
               class='ai-think-head ai-thinking ai-status-foot'
               onClick={() => {
                 open.value = !open.value;
-                console.log('open', open.value);
               }}
             >
-              <span class='ai-think-word'>{phaseFoot(phase)}</span>
+              <span class='ai-think-word'>
+                {steps.length === 0 && rest.length === 0 && message.statusText
+                  ? message.statusText
+                  : phaseFoot(phase)}
+              </span>
               <span class='ai-caret'>
                 <VfSvg d={CARET} />
               </span>
@@ -120,7 +136,12 @@ const AiChatBlock = defineComponent({
           ) : null}
           {phase === 'done' ? (
             <div class='ai-chat-process-done'>
-              <ProcessBlock blocks={rest} elapsed={elapsed} />
+              <ProcessBlock
+                blocks={rest}
+                notify={props.notify}
+                ask={message.streaming ? () => {} : props.ask}
+              />
+              <AnswerFoot elapsed={elapsed} notify={props.notify} />
             </div>
           ) : null}
         </div>

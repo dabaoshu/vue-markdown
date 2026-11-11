@@ -1,0 +1,27 @@
+curl --url 'https://172.16.141.51:5030/zte-icenter-igpt-platform/chat' \
+  -H 'Accept: */*' \
+  -H 'Accept-Language: zh-CN,zh;q=0.9' \
+  -H 'Cache-Control: no-cache' \
+  -H 'Connection: keep-alive' \
+  -H 'Content-Type: application/json' \
+  -b 'iuacLanguage_prod=zh_CN' \
+  -H 'Origin: https://172.16.141.51:5030' \
+  -H 'Pragma: no-cache' \
+  -H 'Sec-Fetch-Dest: empty' \
+  -H 'Sec-Fetch-Mode: cors' \
+  -H 'Sec-Fetch-Site: same-origin' \
+  -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36' \
+  -H 'X-Auth-Value: eyJ4NXQjUzI1NiI6ImRfYzdsVHdPc0U4WkxrOVdNV2JIQ2U2UFhJMkQ2SFpJWi1CTllvTjFyZ3ciLCJraWQiOiJqd3QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ3ZW53ZWlUZXN0IiwiYXVkIjoiNDk5OTc2NTUzNzg1NDQ0MzUyMSIsIm5iZiI6MTc5NDI5MDQzOSwiaXNzIjoiaHR0cDovL3p0ZS11bml3b3JrLXNlcnZpY2UtYXBpOjgwODAvenRlLXVuaXdvcmstc2VydmljZS1hcGkiLCJleHAiOjE3OTQzMTkyMzksImlhdCI6MTc5NDI5MDQzOSwianRpIjoiYjU2ZDI1YzYtZjUyZi00Mzc2LTlkNWQtNTFmMjg3ZTgyZDJmIn0.evPl5DAQ44nDc44crsrTJNYf3Rcp9VMn9QogYhnXMVacpLmvOCUkSD5QdOrm_QchqtTeTQuX6tadqdKavO9K3wMI9XNvoR5EHMcjGJplKZ2wx363O5-DFzZY0GKmhvovwHFeSiTzz8PJi8WcCbLqRjpmxLl1QJsPm-bk0yzd6drlofi3pFsB-QABTMIm14Pfj_ybRLFDqzd8ueHg0sdXAqSO3UmoKF08WDZL9Nx_s0IrFFw4MWBkJBwGkOYcIzHrgPoKCJZeH4MPxxzJoJ4hDVx8vAg4IFLEaS2x64-EQ6HH6wShJ4I6FrgqYBhUaalX9Mss6_6F_D2pveA4XSrttA' \
+  -H 'X-DEVICE-ID: web' \
+  -H 'X-Emp-No: wenweiTest' \
+  -H 'X-Lang-Id: zh_CN' \
+  -H 'X-Tenant-Id: 10001' \
+  -H 'access-token: eyJhbGciOiJIUzUxMiJ9.eyJhY2NvdW50Ijoid2Vud2VpVGVzdCIsInJvbGVMaXN0IjoiR0FJWENfTUFOQUdFUl9ST0xFLEdBSVhDX0VDT1NQSEVSRSxHQUlYQ19JTkZFUkVOQ0VfTU9ERUxQQUNLQUdFX1JPTEUsR0FJWENfQUdFTlRfUExBVEZPUk1fTUFOQUdFUixHQUlYQ19BR0VOVF9LTk9XTEVER0VfQkVUQSxHQUlYQ19BR0VOVF9QTEFURk9STV9NRU1CRVIsR0FJWENfQUdFTlRfS0VZQU5fVEVTVEVSLEdBSVhDX0FHRU5UX1BMQVRGT1JNX01BTkFHRVIsR0FJWENfQUdFTlRfUExBVEZPUk1fUk9MRV9BRE1JTixHQUlYQ19BR0VOVF9QTEFURk9STV9LTk9XTEVER0VfR1JBUEgsR0FJWENfQUdFTlRfUExBVEZPUk1fREVNT05TVFJBVElPTiIsInVzZXJJZCI6IjQ0NkZBOEU2RUUxMDQxMTY4M0QwRTkzNDBDMzYwNTQ4IiwiZW1wbG95ZWVJZCI6IkEwRTBFNDc4NTg2NTQyQjNBRUIxRjQwMDc0OUJBQkUyIiwiZW1wbG95ZWVOYW1lIjoi5paH5aiBIiwib3JnSWQiOiIzNDU3RjEwNURBRUE0Qjg3ODY4MDgxQzQxQTMzM0EyQiIsIm9yZ0NvZGUiOiIwVUZHeVNPcFMiLCJvcmdOYW1lIjoi5rWL6K-V57uEIiwidGhpcmRTeXN0ZW1OYW1lIjoiR0FJWEMiLCJzYXBIck9yZ0lkIjoiIiwic3lzdGVtTmFtZSI6IkdBSVhDIiwibmFtZUZ1bGxQYXRoIjoi5Lit5Zu95Y2X5pa555S1572R5pyJ6ZmQ6LSj5Lu75YWs5Y-4L-WNl-aWueeUtee9keaVsOWtl-eUtee9keeglOeptumZouaciemZkOWFrOWPuC_ljZfmlrnnlLXnvZHkurrlt6Xmmbrog73np5HmioDmnInpmZDlhazlj7gv5bmz5Y-w5LqL5Lia5oqA5pyv6YOo77yI5aSW5Y2P77yJL-a1i-ivlee7hCIsImxvZ2luVGltZXN0YW1wIjoiMTc5NDAyMTQxNTE4MCIsInV1aWQiOiIiLCJ1c2VyVHlwZSI6IjAiLCJuaWNrbmFtZSI6IiIsImFwcGxpY2F0aW9uQ29kZSI6ImdhaXhjcGxhdGZvcm0iLCJleHAiOjE3OTQwMjMyMTUsInJlZnJlc2hEYXRlIjoxNzk0MDIxNDE1MTgwLCJqdGkiOiIzYjE3NDFiZi0zYTcwLTQzMmMtOWVjYi1jZDE4NzQxYmI2Y2IiLCJyZWZyZXNoSW50ZXJ2YWwiOjMwLCJzdWIiOiLmloflqIEiLCJ0aGlyZENlcnQiOiI0QSJ9.PSdISSwGVoEnayeNXijYlZb4U99U9gdN_h6nARuWqjrJDqC5MM8w4BPEmGE51qGP9uTVEr91TBJcwxiGYfgU8g' \
+  -H 'sec-ch-ua: "Chromium";v="152", "Not?A_Brand";v="24", "Google Chrome";v="152"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "Windows"' \
+  --data-raw '{"chatId":"23616","isFirstMessage":"0","question":"21321321321","topicId":"23616","questionType":"manual","chatMode":"default","multiQuestion":[{"type":"kbase","content":"{\"createTime\":\"1789407256767\",\"createUserName\":\"文威\",\"id\":429212867095,\"intro\":\"验证知识库1\",\"labelName\":\"科技创新域\",\"name\":\"大瓦特-验证知识库1\"}","status":0},{"type":"kbase","content":"{\"createTime\":\"1787567421410\",\"createUserName\":\"文威\",\"id\":429212544290,\"intro\":\"曾俊知识库\",\"labelName\":\"科技创新域\",\"name\":\"大瓦特-曾俊知识库\"}","status":0},{"type":"kbase","content":"{\"createTime\":\"1783354946710\",\"createUserName\":\"吴洪林\",\"id\":429203880995,\"intro\":\"大杂烩\",\"labelName\":\"科技创新域\",\"name\":\"大瓦特-大杂烩\"}","status":0},{"type":"text","content":"21321321321","status":0},{"type":"skill","content":"{\"skillName\":\"内蒙古旅游推荐\",\"packageName\":\"内蒙古旅游推荐\",\"source\":\"NW\",\"skillNameEn\":\"内蒙古旅游推荐\"}","status":0},{"type":"text","content":"321321321","status":0},{"type":"File","content":"{\"fileName\":\"zx_对话历史.txt\",\"fileKey\":\"7d511c1b-415b-47db-999b-87e4da926bbc\",\"fileSize\":44471,\"systemDownloadUrl\":\"\",\"previewUrl\":\"\"}","status":0},{"type":"File","content":"{\"fileName\":\"chrome.exe_20261110_141824.jpeg\",\"fileKey\":\"4df258e1-7408-4f74-901e-1582886dd532\",\"fileSize\":39964,\"systemDownloadUrl\":\"\",\"previewUrl\":\"\"}","status":0}],"appId":8,"isDeepThinking":false,"isWebSearch":true,"modelName":"429190573495","additionalBody":{"fileList":[{"fileType":"file","fileId":"7d511c1b-415b-47db-999b-87e4da926bbc","fileName":"zx_对话历史.txt"},{"fileType":"file","fileId":"4df258e1-7408-4f74-901e-1582886dd532","fileName":"chrome.exe_20261110_141824.jpeg"}],"mode":"expert","terminal":"web"},"pluginExecutionType":1,"agentId":"0","additionalHeader":{"platform":"web","source":"DWT","type":"iframe","origin":"https://172.16.141.51:5030","ticket":"iIqBLr60gLguar4zLpQPQYhpTbbF1fOS","authType":"2","zone":"4"},"promptType":"agent"}' \
+  --insecure
+
+
+

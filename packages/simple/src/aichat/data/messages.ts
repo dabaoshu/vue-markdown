@@ -18,7 +18,8 @@ export function userMessage(id: string, text: string): ChatMessage {
     statusText: '',
     appName: '',
     streaming: false,
-    openDepth: 0
+    openDepth: 0,
+    hidden: []
   };
 }
 
@@ -28,6 +29,7 @@ export function userMessage(id: string, text: string): ChatMessage {
 export type MessageCursor = {
   blocks: ChatBlock[];
   statusText: string;
+  hidden?: string[];
   stack?: readonly unknown[];
   openDepth?: number;
 };
@@ -47,6 +49,7 @@ export function assistantFromCursor(
     id,
     blocks: cursor.blocks,
     statusText: cursor.statusText,
+    hidden: cursor.hidden,
     appName: options?.appName,
     streaming: options?.streaming,
     openDepth: cursor.stack ? cursor.stack.length : (cursor.openDepth ?? 0),
@@ -62,6 +65,7 @@ export function assistantMessage(fields: {
   id: string;
   blocks: ChatBlock[];
   statusText?: string;
+  hidden?: string[];
   appName?: string;
   streaming?: boolean;
   openDepth?: number;
@@ -74,6 +78,7 @@ export function assistantMessage(fields: {
     text: '',
     blocks: fields.blocks,
     statusText: fields.statusText ?? '',
+    hidden: fields.hidden ?? [],
     appName: fields.appName ?? '',
     streaming: fields.streaming ?? false,
     openDepth: fields.openDepth ?? 0,

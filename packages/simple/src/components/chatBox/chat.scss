@@ -1970,7 +1970,7 @@
 }
 
 .vf-para {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
 }
 
 .vf-plain {
@@ -2043,10 +2043,29 @@
 }
 
 .vf-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   padding: 8px 12px;
   border-bottom: 1px solid #e9eaec;
   color: #6b7078;
   font-size: 12px;
+}
+
+.vf-code-copy {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #6b7078;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vf-code-copy:hover {
+  color: #2b3038;
 }
 
 .vf-code-lines {
@@ -2211,6 +2230,127 @@
 
 .ai-status-foot {
   margin-top: 4px;
+}
+
+.vf-line {
+  margin: 8px 0 12px;
+}
+
+.vf-image {
+  display: block;
+  max-width: 100%;
+  margin: 8px 0 12px;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+.vf-icon {
+  display: inline-block;
+  margin: 0 4px;
+  vertical-align: middle;
+}
+
+.vf-slice {
+  display: inline-flex;
+  min-width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 9px;
+  background: #e7eefb;
+  color: #1e5bba;
+  font-size: 12px;
+  line-height: 18px;
+  vertical-align: super;
+}
+
+.vf-source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.vf-videos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.vf-video button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #e6eaf0;
+  border-radius: 14px;
+  background: #fff;
+  color: #1f2d3d;
+  text-align: left;
+}
+
+.vf-video img,
+.vf-video video {
+  width: 120px;
+  height: 72px;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.vf-video video {
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+
+.vf-ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.vf-ops-float {
+  position: sticky;
+  right: 0;
+  bottom: 8px;
+  justify-content: flex-end;
+}
+
+.vf-op {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid #e6eaf0;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f2d3d;
+}
+
+.vf-op img,
+.vf-src img {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 4px;
+}
+
+.vf-file-state {
+  margin-left: auto;
+  color: #8a8f98;
+  font-size: 12px;
+}
+
+.vf-fold {
+  margin: 8px 0 12px;
 }
 
 @keyframes vfSweepLoop {

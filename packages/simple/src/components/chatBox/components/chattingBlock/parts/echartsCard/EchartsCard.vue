@@ -1,7 +1,8 @@
 <template>
   <div
+    v-if="parsed.visible"
     class="echarts-card"
-    :style="rootStyle"
+    :style="chartOption ? rootStyle : undefined"
     :data-status="parsed.status"
     :data-ready="chartOption ? '1' : '0'"
   >
@@ -16,7 +17,7 @@
     <p
       v-if="hint"
       class="echarts-card__hint"
-      :class="{ 'is-error': hint.error }"
+      :class="{ 'is-error': hint.error, 'is-alone': !chartOption }"
       role="status"
     >
       {{ hint.text }}
@@ -102,12 +103,12 @@
    * @param option 解析得到的配置
    * @returns 可序列化时返回副本，否则返回原对象
    */
-  function toPlainOption(option: EChartsOption): EChartsOption {
+  function toPlainOption(option: object): EChartsOption {
     try {
       return JSON.parse(JSON.stringify(option)) as EChartsOption;
     } catch (error) {
       console.error('[EchartsCard] option 无法序列化，改为直接使用原对象', error);
-      return option;
+      return option as EChartsOption;
     }
   }
 
@@ -142,8 +143,9 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid #e6eaf0;
+    border-radius: 14px;
+    margin: 8px 0 12px;
     background: #fff;
   }
 
@@ -165,6 +167,11 @@
     line-height: 1.6;
     text-align: center;
     background: rgba(255, 255, 255, 0.92);
+  }
+
+  .echarts-card__hint.is-alone {
+    position: static;
+    background: transparent;
   }
 
   .echarts-card__hint.is-error {
